@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHS-ScaleOps - Legacy Digital Agency Since 1995</title>
+    <meta name="description" content="MHS-ScaleOps: Pioneering digital excellence since 1995. Web development, SEO, social media, and apps by industry veterans.">
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'MHS-ScaleOps',
+        'short_name': 'ScaleOps',
+        'start_url': '/',
+        'display': 'standalone',
+        'background_color': '#3D4D69',
+        'theme_color': '#780000',
+        'icons': [{'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjM0Q0RDY5Ii8+Cjx0ZXh0IHg9Ijk2IiB5PSIxMDUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1IUzwvdGV4dD4KPC9zdmc+', 'sizes': '192x192', 'type': 'image/svg+xml'}]
+    }">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/heroicons@2.0.18/24/outline/index.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <style>
+        :root {
+            --primary-dark: #3D4D69;
+            --primary-mid: #6C82A7;
+            --primary-light: #BFC6D4;
+            --accent-red: #780000;
+            --dark-blue: #283446;
+            --gray-10: #f8f9fa;
+            --gray-20: #e9ecef;
+            --gray-50: #adb5bd;
+            --gray-80: #343a40;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(61,77,105,0.3);
+            --glass: rgba(255,255,255,0.1);
+            --transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.7; color: var(--gray-80); background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark-blue) 100%); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        .dark-mode { --primary-dark: #1a2332; --primary-mid: #3a4a60; --primary-light: #7a85a0; --glass: rgba(0,0,0,0.3); background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%); color: var(--white); }
+        header { position: fixed; top: 0; width: 100%; background: var(--glass); backdrop-filter: blur(20px); z-index: 1000; padding: 1rem 0; transition: var(--transition); }
+        nav { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-links a:hover { color: var(--accent-red); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent-red); transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: var(--white); transition: var(--transition); }
+        .mode-toggle { background: var(--glass); border: none; color: var(--white); padding: 0.5rem; border-radius: 50%; cursor: pointer; backdrop-filter: blur(10px); }
+        #hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        #particles-js { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 2rem; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 6rem); margin-bottom: 1rem; opacity: 0; }
+        .typewriter { border-right: 3px solid var(--accent-red); animation: blink 1s infinite; overflow: hidden; white-space: nowrap; }
+        @keyframes blink { 0%, 50% { border-color: transparent; } 51%, 100% { border-color: var(--accent-red); } }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; opacity: 0; }
+        .cta { background: linear-gradient(45deg, var(--accent-red), #a83232); color: var(--white); padding: 1rem 2.5rem; border: none; font-size: 1.1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow); opacity: 0; }
+        .cta:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(120,0,0,0.4); }
+        .stats { display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; opacity: 0; }
+        .stat { text-align: center; }
+        .stat-num { font-size: 3rem; font-weight: 700; color: var(--accent-red); font-family: 'Playfair Display', serif; }
+        section { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
+        h2 { font-size: 3.5rem; text-align: center; margin-bottom: 3rem; color: var(--primary-dark); opacity: 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--white); padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); opacity: 0; transform: translateY(50px); }
+        .service-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 50px rgba(61,77,105,0.2); }
+        .service-icon { font-size: 4rem; color: var(--primary-mid); margin-bottom: 1rem; }
+        .swiper { padding: 2rem 0; }
+        .swiper-slide { text-align: center; padding: 2rem; }
+        .testimonial { background: var(--glass); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; color: var(--white); }
+        .stars { color: #ffd700; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 50%; width: 4px; height: 100%; background: linear-gradient(var(--primary-light), var(--accent-red)); transform: translateX(-50%); }
+        .timeline-item { display: flex; margin: 4rem 0; opacity: 0; transform: translateX(-50px); position: relative; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; transform: translateX(50px); }
+        .timeline-content { width: 45%; background: var(--white); padding: 2rem; border-radius: 20px; box-shadow: var(--shadow); }
+        .contact-form { max-width: 600px; margin: 0 auto; background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow); }
+        .form-group { margin-bottom: 1.5rem; }
+        input, textarea { width: 100%; padding: 1rem; border: 2px solid var(--primary-light); border-radius: 10px; font-family: inherit; transition: var(--transition); }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent-red); }
+        footer { background: var(--dark-blue); color: var(--white); text-align: center; padding: 3rem 5%; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent-red); width: 0; z-index: 1001; transition: width 0.3s; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { position: fixed; top: 100%; left: 0; width: 100%; background: var(--primary-dark); flex-direction: column; padding: 2rem; transform: translateY(-100%); opacity: 0; }
+            .nav-open .nav-links { transform: translateY(0); opacity: 1; }
+            .stats { flex-direction: column; gap: 1rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { flex-direction: column; }
+            .timeline-item:nth-child(even) { flex-direction: column; }
+            .timeline-content { width: 100%; margin-bottom: 2rem; }
+        }
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+        .close { position: absolute; top: 20px; right: 30px; color: var(--white); font-size: 2rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+    <header id="header">
+        <nav>
+            <a href="#hero" class="logo">MHS-ScaleOps</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mode-toggle" id="mode-toggle">🌙</button>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1 id="hero-title">Pioneering <span class="typewriter" id="typewriter"></span></h1>
+            <p>Digital excellence since 1995. We blend legacy wisdom with cutting-edge innovation for your success.</p>
+            <button class="cta" onclick="scrollToTop()">Get Started</button>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-num" data-target="25">0</div>
+                    <div>Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" data-target="500">0</div>
+                    <div>Projects Delivered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" data-target="99">0</div>
+                    <div>% Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Custom solutions that scale.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>SEO & Marketing</h3>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Social Media</h3>
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" data-filter="seo">SEO</button>
+        </div>
+        <div class="swiper portfolio-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://via.placeholder.com/800x500/3D4D69/BFC6D4?text=Project+1" alt="Project 1" onclick="openLightbox(this.src)" style="width:100%;cursor:pointer;border-radius:20px;">
+                    <h4>Project One</h4>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://via.placeholder.com/800x500/6C82A7/white?text=Project+2" alt="Project 2" onclick="openLightbox(this.src)" style="width:100%;cursor:pointer;border-radius:20px;">
+                    <h4>Project Two</h4>
+                </div>
+                <!-- Add more slides -->
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1995: Founded</h3>
+                    <p>Pioneered early web solutions in the dial-up era.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2005: Mobile Revolution</h3>
+                    <p>Led transition to responsive and app development.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2026: AI & Beyond</h3>
+                    <p>Integrating AI for future-proof digital strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>What Clients Say</h2>
+        <div class="swiper testimonial-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial">
+                        <div class="stars">★★★★★</div>
+                        <p>"Outstanding work since day one!"</p>
+                        <cite>- Client A</cite>
+                    </div>
+                </div>
+                <!-- Add more -->
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <h2>Latest Insights</h2>
+        <div class="blog-previews">
+            <!-- Infinite scroll placeholders -->
+            <article>Blog Post 1</article>
+            <article>Blog Post 2</article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <form class="contact-form" id="contact-form">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="cta" style="width:100%;">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div>Newsletter Signup</div>
+        <form><input type="email" placeholder="Email"><button>Subscribe</button></form>
+        <div>Social: LinkedIn Facebook Twitter Instagram</div>
+        <div>&copy; 1995-2026 MHS-ScaleOps. All rights reserved.</div>
+        <button onclick="scrollToTop()" style="background:none;border:none;color:var(--white);">↑</button>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img">
+    </div>
+
+    <script>
+        // GSAP Register
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Particles
+        particlesJS('particles-js', {
+            particles: { number: { value: 50 }, color: { value: '#6C82A7' }, shape: { type: 'circle' }, opacity: { value: 0.5 }, size: { value: 3 }, move: { speed: 1 } },
+            interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'repulse' } } }
+        });
+
+        // Typewriter
+        const text = "Digital Dreams";
+        const typewriter = document.getElementById('typewriter');
+        let i = 0;
+        function type() { if (i < text.length) { typewriter.textContent += text.charAt(i); i++; setTimeout(type, 100); } }
+        window.addEventListener('load', type);
+
+        // Animations
+        gsap.from('.hero h1, .hero p, .cta', { duration: 1, y: 50, opacity: 0, stagger: 0.2 });
+        gsap.utils.toArray('.service-card, .timeline-item, h2').forEach(el => {
+            gsap.from(el, { scrollTrigger: el, duration: 1, y: 50, opacity: 0 });
+        });
+
+        // Stats Counter
+        function animateStats() {
+            document.querySelectorAll('.stat-num').forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                let count = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) { count = target; clearInterval(timer); }
+                    stat.textContent = Math.floor(count);
+                }, 20);
+            });
+        }
+        ScrollTrigger.create({ trigger: '.stats', start: 'top 80%', onEnter: animateStats });
+
+        // Swiper
+        new Swiper('.portfolio-swiper', { slidesPerView: 1, spaceBetween: 30, pagination: { el: '.swiper-pagination', clickable: true }, breakpoints: { 768: { slidesPerView: 2 } } });
+        new Swiper('.testimonial-swiper', { slidesPerView: 1, autoplay: { delay: 3000 }, breakpoints: { 768: { slidesPerView: 2 } } });
+
+        // Nav Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault(); document.querySelector(anchor.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            document.body.classList.toggle('nav-open');
+            hamburger.querySelectorAll('span').forEach((span, idx) => {
+                span.style.transform = document.body.classList.contains('nav-open') ? `rotate(${idx * 90 + 45}deg) translate(8px,8px)` : 'none';
+            });
+        });
+
+        // Dark Mode
+        const modeToggle = document.getElementById('mode-toggle');
+        modeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            modeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        });
+
+        // Contact Form (EmailJS placeholder - replace with your keys)
+        emailjs.init('YOUR_PUBLIC_KEY'); // Add your EmailJS public key
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            // emailjs.sendForm('service_id', 'template_id', e.target).then(() => alert('Sent!'));
+            alert('Message sent! (Demo)');
+        });
+
+        // Lightbox
+        function openLightbox(src) { document.getElementById('lightbox').classList.add('active'); document.getElementById('lightbox-img').src = src; }
+        function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+        window.onclick = e => { if (e.target.id === 'lightbox') closeLightbox(); };
+
+        // Scroll to Top
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        // Lazy Load (simple)
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.src));
+            document.querySelectorAll('img[data-src]').forEach(img => { img.dataset.src = img.src; img.src = ''; obs.observe(img); });
+        }
+
+        // Infinite Scroll Blog (demo)
+        let page = 1;
+        window.addEventListener('scroll', () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000) {
+                for (let i = 0; i < 3; i++) {
+                    const article = document.createElement('article');
+                    article.textContent = `Blog Post ${++page}`;
+                    document.querySelector('.blog-previews').appendChild(article);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

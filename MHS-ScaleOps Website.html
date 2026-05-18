@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MHS-ScaleOps — I'll Build Your Online Training Business. You Pay Nothing Upfront.</title>
+<meta name="description" content="MHS-ScaleOps builds your entire online training business — course, funnel, YouTube strategy, marketing — with zero upfront cost. You pay 25–30% commission only when your students pay you." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0F1E;
+    --card:#0D1628;
+    --teal:#00C6A7;
+    --amber:#F5A623;
+    --text:#F0F4FF;
+    --muted:#5C6880;
+    --teal-soft:rgba(0,198,167,0.12);
+    --teal-glow:rgba(0,198,167,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:400;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(rgba(0,198,167,0.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,198,167,0.04) 1px,transparent 1px);
+    background-size:60px 60px;
+    background-attachment:fixed;
+  }
+  h1,h2,h3,h4{font-family:'Syne',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-0.02em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .teal{color:var(--teal)}
+  .amber{color:var(--amber)}
+  .muted{color:var(--muted)}
+
+  /* NAV */
+  .nav-top-bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--teal);z-index:101}
+  nav.sticky{
+    position:fixed;top:4px;left:0;right:0;z-index:100;
+    background:rgba(10,15,30,0.6);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--teal-soft);
+    transition:background .3s ease;
+  }
+  nav.sticky.scrolled{background:rgba(10,15,30,0.97)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:20px}
+  .logo svg{width:28px;height:28px}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500}
+  .nav-links a{color:var(--text);opacity:.85;transition:opacity .2s,color .2s}
+  .nav-links a:hover{opacity:1;color:var(--teal)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    border-radius:12px;border:1px solid transparent;cursor:pointer;
+    transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--teal);color:#001712;box-shadow:0 0 0 0 rgba(0,198,167,0.5)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(0,198,167,0.5)}
+  .btn-outline{border-color:var(--teal);color:var(--teal);background:transparent}
+  .btn-outline:hover{background:rgba(0,198,167,0.08)}
+  .btn-lg{padding:16px 28px;font-size:15px}
+
+  .hamburger{display:none;background:none;border:1px solid var(--teal-soft);border-radius:10px;padding:10px;cursor:pointer}
+  .hamburger span{display:block;width:20px;height:2px;background:var(--text);margin:4px 0;transition:.3s}
+
+  /* SECTIONS */
+  section{padding:120px 0;position:relative}
+  .section-chip{
+    display:inline-block;padding:6px 14px;border:1px solid var(--teal-soft);
+    border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--teal);font-weight:500;margin-bottom:24px;
+  }
+  .section-title{font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:18px}
+  .section-sub{color:var(--muted);font-size:18px;max-width:720px;margin-bottom:56px;font-weight:300}
+
+  /* HERO */
+  #hero{padding:160px 0 100px;text-align:center;overflow:hidden}
+  #hero::before{
+    content:"";position:absolute;top:20%;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,var(--teal-glow) 0%,transparent 60%);
+    filter:blur(40px);z-index:-1;pointer-events:none;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px;border:1px solid var(--teal);border-radius:999px;
+    color:var(--teal);font-size:13px;font-weight:500;margin-bottom:32px;
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#00ff9d;box-shadow:0 0 8px #00ff9d;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  #hero h1{font-size:clamp(2.5rem,6vw,5rem);max-width:1000px;margin:0 auto 28px}
+  .hero-sub{color:var(--muted);font-weight:300;font-size:clamp(1rem,1.6vw,1.2rem);max-width:760px;margin:0 auto 40px}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+  .proof-row{
+    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+    gap:0;max-width:1000px;margin:0 auto;
+  }
+  .proof-row > div{padding:0 28px;font-size:14px;color:var(--text);font-weight:500;border-right:1px solid var(--teal-soft)}
+  .proof-row > div:last-child{border-right:none}
+
+  /* GENERIC CARDS */
+  .card{
+    background:var(--card);border:1px solid var(--teal-soft);
+    border-radius:16px;padding:28px;transition:border-color .3s,transform .3s;
+  }
+  .card:hover{border-color:var(--teal);transform:translateY(-4px)}
+  .card h3{font-size:1.15rem;margin-bottom:10px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:0}
+  .card p{color:var(--muted);font-size:14.5px;font-weight:300}
+  .card .icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(0,198,167,0.1);border-radius:10px;color:var(--teal);font-size:20px;margin-bottom:16px}
+
+  /* VIDEO */
+  #video{text-align:center}
+  .video-frame{
+    max-width:880px;margin:0 auto;
+    background:var(--card);border:1px solid rgba(0,198,167,0.2);
+    border-radius:16px;padding:10px;
+    box-shadow:0 30px 80px -30px rgba(0,198,167,0.25);
+  }
+  .video-frame video,
+  .video-frame iframe{width:100%;border-radius:10px;display:block;background:#000;aspect-ratio:16/9;height:auto;}
+  .video-points{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;max-width:880px;margin-left:auto;margin-right:auto}
+  .video-points div{font-size:14.5px;color:var(--text);font-weight:400;text-align:left}
+  .video-points span{color:var(--teal);margin-right:6px}
+
+  /* OFFER */
+  .pull-quote{
+    background:var(--card);border:1px solid var(--teal);border-left:4px solid var(--teal);
+    border-radius:16px;padding:32px;font-family:'Syne',sans-serif;font-weight:700;
+    font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.4;margin-bottom:48px;max-width:1000px;
+  }
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+  /* PHASES */
+  .phase-card{position:relative}
+  .phase-card.featured{border-color:var(--teal);box-shadow:0 0 40px -10px var(--teal-glow)}
+  .phase-card .tag{display:inline-block;padding:4px 10px;background:rgba(0,198,167,0.1);color:var(--teal);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;margin-bottom:14px}
+  .phase-card.featured .featured-badge{position:absolute;top:-12px;right:20px;background:var(--teal);color:#001712;font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:6px}
+  .phase-rate{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--teal);margin:8px 0 4px}
+  .phase-trigger{font-size:13px;color:var(--amber);margin-bottom:12px;font-weight:500}
+  .phase-card p{color:var(--muted);font-size:14px;font-weight:300}
+  .amber-box{
+    margin-top:32px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.4);
+    border-radius:12px;padding:20px;color:#FFD89B;font-size:14.5px;font-weight:400;
+  }
+  .amber-box strong{color:var(--amber);font-family:'Syne',sans-serif}
+
+  /* EMBED CONTAINERS */
+  .embed-card{
+    background:var(--card);border:1px solid var(--teal-soft);
+    border-radius:16px;padding:32px;max-width:900px;margin:0 auto;
+  }
+  .embed-card iframe{width:100%;border:none;border-radius:12px;background:transparent;display:block}
+  .trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:32px;margin-bottom:32px;font-size:14px;color:var(--muted)}
+  .trust-row span{color:var(--teal);margin-right:6px}
+  .booking-note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px;font-style:italic}
+
+  /* CASE STUDY */
+  .case-featured{
+    border-left:4px solid var(--teal);padding:36px;margin-bottom:32px;
+    background:linear-gradient(135deg,var(--card),rgba(0,198,167,0.04));
+  }
+  .case-featured h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:8px;letter-spacing:-0.01em}
+  .case-meta{color:var(--teal);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+  .case-tagline{font-style:italic;color:var(--text);margin-bottom:20px;font-weight:300}
+  .case-built{color:var(--muted);margin-bottom:20px;font-size:15px}
+  .case-result{display:inline-block;padding:10px 16px;background:rgba(0,198,167,0.1);color:var(--teal);border-radius:8px;font-weight:500;font-size:14px}
+  .testimonial p{font-style:italic;margin-bottom:16px;color:var(--text);font-weight:300}
+  .testimonial .author{color:var(--teal);font-size:13px;font-weight:600;font-family:'Inter',sans-serif}
+  .testimonial .role{color:var(--muted);font-size:12px}
+
+  /* FINAL CTA */
+  .final-cta{
+    background:linear-gradient(135deg,var(--card),#0A1A2E);
+    border:1px solid var(--teal);border-radius:16px;
+    padding:64px 32px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 0 60px -20px var(--teal-glow);
+  }
+  .final-cta h2{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:16px}
+  .final-cta p{color:var(--muted);max-width:600px;margin:0 auto 32px;font-weight:300}
+  .final-cta .hero-ctas{margin-bottom:0}
+
+  /* FOOTER */
+  footer{padding:60px 0 30px;border-top:1px solid var(--teal-soft);margin-top:80px}
+  .footer-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:32px}
+  .footer-tagline{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--teal)}
+  .footer-right{color:var(--muted);font-size:13px}
+  .footer-bottom{padding-top:24px;border-top:1px solid var(--teal-soft);text-align:center;color:var(--muted);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:880px){
+    .nav-links,.nav-cta-btn{display:none}
+    .hamburger{display:block}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+      background:rgba(10,15,30,0.98);padding:24px;gap:20px;border-bottom:1px solid var(--teal-soft);
+    }
+    .grid-2,.grid-3,.video-points{grid-template-columns:1fr}
+    section{padding:80px 0}
+    #hero{padding:130px 0 70px}
+    .proof-row > div{border-right:none;border-bottom:1px solid var(--teal-soft);padding:14px 0;width:100%;text-align:center}
+    .proof-row > div:last-child{border-bottom:none}
+    .embed-card{padding:16px}
+    .footer-row{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-top-bar"></div>
+<nav class="sticky" id="nav">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo" aria-label="MHS-ScaleOps home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M4 16a12 12 0 0 1 24 0" stroke="#00C6A7" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="9" y="20" width="3" height="6" rx="1" fill="#00C6A7"/>
+        <rect x="14.5" y="17" width="3" height="9" rx="1" fill="#00C6A7"/>
+        <rect x="20" y="14" width="3" height="12" rx="1" fill="#00C6A7"/>
+      </svg>
+      <span><span style="color:#fff">MHS</span><span style="color:#00C6A7">-ScaleOps</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#video">About</a>
+      <a href="#offer">How It Works</a>
+      <a href="#apply">Apply</a>
+      <a href="#booking">Book a Call</a>
+    </div>
+    <a href="#booking" class="btn btn-primary nav-cta-btn">Book Free Call</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge reveal">
+      <span class="live-dot"></span>
+      Commission-Based · Zero Upfront · Pakistan + South Asia
+    </div>
+    <h1 class="reveal">I'll Build Your Entire<br>Online Training Business.<br>You Pay <span class="teal">Nothing Upfront.</span></h1>
+    <p class="hero-sub reveal">I build your course, funnel, YouTube strategy, and marketing system — completely free. You pay me 25–30% commission only when your students pay you. Commission model transitions to a retainer once results are proven.</p>
+    <div class="hero-ctas reveal">
+      <a href="#video" class="btn btn-primary btn-lg">Watch My Intro Video ↓</a>
+      <a href="#offer" class="btn btn-outline btn-lg">See How It Works</a>
+    </div>
+    <div class="proof-row reveal">
+      <div>$0 Upfront Cost</div>
+      <div>25–30% Commission</div>
+      <div>7 Outreach Channels</div>
+      <div>Naixol Case Study ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="container reveal" style="text-align:center">
+    <span class="section-chip">03 — About Hassan</span>
+    <h2 class="section-title">Watch Before You Decide</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto">A 3-minute breakdown of who I am, what I build, and exactly how the zero-upfront commission model works for you.</p>
+    <div class="video-frame">
+      <!-- REPLACE: swap src with your YouTube embed URL or local video file -->
+      <iframe
+        src="https://www.youtube.com/embed/L4Vl6etEOlc?rel=0"
+        title="MHS-ScaleOps intro video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        style="width:100%;height:100%;border:none;border-radius:10px;display:block;min-height:360px;">
+      </iframe>
+    </div>
+    <div class="video-points">
+      <div><span>✓</span>What MHS-ScaleOps does and who it's for</div>
+      <div><span>✓</span>How the commission model protects you</div>
+      <div><span>✓</span>What I built for Naixol International in Lahore</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="container reveal">
+    <span class="section-chip">04 — The Offer</span>
+    <h2 class="section-title">The Irresistible Offer</h2>
+    <div class="pull-quote">"I'll build your entire online training business — course, funnel, content, and marketing — <span class="teal">completely free.</span> I only get paid when you make money."</div>
+    <div class="grid-2">
+      <div class="card"><div class="icon">📚</div><h3>Course Structure</h3><p>ICP definition, curriculum 5–8 modules, pricing strategy.</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>Platform Setup</h3><p>Teachable / Gumroad / Kajabi in your name, your payment details.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Sales Funnel</h3><p>Landing page, lead magnet, 5-email nurture sequence.</p></div>
+      <div class="card"><div class="icon">▶️</div><h3>YouTube Strategy</h3><p>Channel setup + first 8 video scripts written for you.</p></div>
+      <div class="card"><div class="icon">📅</div><h3>Content Calendar</h3><p>30-day Instagram + LinkedIn content plan.</p></div>
+      <div class="card"><div class="icon">📄</div><h3>Lead Magnet</h3><p>"Skill-to-Revenue Blueprint" PDF created in Canva.</p></div>
+      <div class="card"><div class="icon">📞</div><h3>Monthly Calls</h3><p>2× bi-weekly strategy calls per month.</p></div>
+      <div class="card"><div class="icon">🚀</div><h3>Student Acquisition</h3><p>Full system to bring in paying students.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION MODEL -->
+<section id="model">
+  <div class="container reveal">
+    <span class="section-chip">05 — Pricing</span>
+    <h2 class="section-title">The Commission Model — How You Pay</h2>
+    <p class="section-sub">Three phases. Each one re-aligns incentives as your revenue grows.</p>
+    <div class="grid-3">
+      <div class="card phase-card">
+        <span class="tag">Phase 1 — Launch</span>
+        <div style="font-size:13px;color:var(--muted)">Month 0–3</div>
+        <div class="phase-rate">25–30%</div>
+        <div class="phase-trigger">Active from first sale until $500/mo revenue</div>
+        <p>Highest rate — you're doing 100% of the heavy lifting while client contributes zero capital.</p>
+      </div>
+      <div class="card phase-card featured">
+        <span class="featured-badge">Featured</span>
+        <span class="tag">Phase 2 — Growth</span>
+        <div style="font-size:13px;color:var(--muted)">Month 3–6</div>
+        <div class="phase-rate">20%</div>
+        <div class="phase-trigger">When revenue consistently exceeds $500/mo</div>
+        <p>Retainer conversation begins. The math naturally pushes toward retainer at $1,000–$3,000/mo revenue.</p>
+      </div>
+      <div class="card phase-card">
+        <span class="tag">Phase 3 — Retainer</span>
+        <div style="font-size:13px;color:var(--muted)">Month 6+</div>
+        <div class="phase-rate">$500–$2K<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+        <div class="phase-trigger">When generating $2,000+/month in course revenue</div>
+        <p>Expanded scope — paid ads, weekly content, student acquisition. ROI already proven.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY (JOTFORM) -->
+<section id="apply">
+  <div class="container reveal" style="text-align:center">
+    <span class="section-chip">06 — Apply to Work With Me</span>
+    <h2 class="section-title">Tell Me About Your Expertise</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto">Fill in this quick form and I'll send you a personalized Loom video showing exactly what I'd build for your specific skill — within 24 hours. No pitch. No pressure. Just the plan.</p>
+    <div class="trust-row">
+      <div><span>🔒</span>No payment required</div>
+      <div><span>⚡</span>Loom response within 24 hours</div>
+      <div><span>✓</span>Naixol International verified</div>
+    </div>
+    <div class="embed-card">
+      <!-- REPLACE: swap YOUR_JOTFORM_ID_HERE with your actual Jotform form ID -->
+      <iframe
+        src="https://form.jotform.com/261208419658059"
+        title="MHS-ScaleOps Application Form"
+        scrolling="yes"
+        style="min-height:700px;height:700px;width:100%;border:none;border-radius:12px;background:transparent;"
+        frameborder="0"
+        allowtransparency="true">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING (CALENDLY) -->
+<section id="booking">
+  <div class="container reveal" style="text-align:center">
+    <span class="section-chip">07 — Book Your Free Strategy Call</span>
+    <h2 class="section-title">20 Minutes. No Pitch. Just the Plan.</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto">Book a free strategy call directly in my calendar. I'll walk you through exactly what your online training business would look like — course structure, platform, funnel, and first month revenue projection. You decide if it's worth pursuing. Zero pressure.</p>
+    <p class="booking-note">Typical call length: 20 minutes &nbsp;|&nbsp; Recorded with your permission &nbsp;|&nbsp; Follow-up within 24 hours</p>
+    <div class="embed-card">
+      <!-- REPLACE: swap YOUR_CALENDLY_LINK_HERE with your Calendly scheduling link -->
+      <div class="calendly-inline-widget"
+           data-url="https://calendly.com/shafiqhassan429/mhs"
+           style="min-width:320px;height:700px;">
+      </div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="container reveal">
+    <span class="section-chip">08 — Proof</span>
+    <h2 class="section-title">Proven in Lahore — The Naixol Case Study</h2>
+    <div class="card case-featured">
+      <div class="case-meta">Naixol International · Lahore</div>
+      <h3>IT Training · Incubation · HR · Academy</h3>
+      <p class="case-tagline">"Empowering Future-Ready Tech Leaders"</p>
+      <p class="case-built"><strong style="color:var(--text);font-weight:500">What was built:</strong> YouTube strategy, content plan, full online training funnel, marketing system — zero upfront cost.</p>
+      <span class="case-result">✓ From zero digital presence to complete online training system</span>
+    </div>
+    <div class="grid-3">
+      <div class="card testimonial">
+        <p>"Hassan structured my IT trainings into a real online product. First students enrolled within weeks — and I didn't pay a rupee upfront."</p>
+        <div class="author">Bilal Khan</div>
+        <div class="role">IT Trainer · Lahore</div>
+      </div>
+      <div class="card testimonial">
+        <p>"He built my funnel, content calendar, and lead magnet in a month. The commission model made the decision easy — zero risk."</p>
+        <div class="author">Ayesha Malik</div>
+        <div class="role">Fitness Coach · Karachi</div>
+      </div>
+      <div class="card testimonial">
+        <p>"I had the expertise but no system. MHS-ScaleOps gave me the entire infrastructure and only got paid when I did."</p>
+        <div class="author">Usman Tariq</div>
+        <div class="role">Business Coach · Islamabad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTECTION -->
+<section id="protection">
+  <div class="container reveal">
+    <span class="section-chip">09 — Trust</span>
+    <h2 class="section-title">How You're Protected</h2>
+    <p class="section-sub">Six structural safeguards built into every engagement.</p>
+    <div class="grid-2">
+      <div class="card"><div class="icon">📝</div><h3>Signed Agreement First</h3><p>Commission %, revenue tracking, and a 30-day termination clause — all on paper before we start.</p></div>
+      <div class="card"><div class="icon">🪪</div><h3>Platform in Your Name</h3><p>Teachable / Gumroad in your name, your payment details. You own the asset, always.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Shared Revenue Dashboard</h3><p>Both parties see real-time revenue. No hidden numbers. No disputes.</p></div>
+      <div class="card"><div class="icon">💼</div><h3>Maintenance Fee After Month 3</h3><p>$100–$150/month flat regardless of sales volume — keeps the system humming.</p></div>
+      <div class="card"><div class="icon">🔍</div><h3>Discovery Call Before Signing</h3><p>Red flags screened, green flags confirmed. We only work together if it's a fit.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Max 5 Commission Clients</h3><p>Quality over quantity. Full attention guaranteed for every client on the roster.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="container reveal">
+    <div class="final-cta">
+      <h2>Ready to Build Your Training Business?</h2>
+      <p>Two ways to start — fill in the application form above, or book a free 20-minute call directly.</p>
+      <div class="hero-ctas">
+        <a href="#apply" class="btn btn-outline btn-lg">Fill In the Application ↑</a>
+        <a href="#booking" class="btn btn-primary btn-lg">Book a Free Call ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <a href="#hero" class="logo">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" width="28" height="28">
+          <path d="M4 16a12 12 0 0 1 24 0" stroke="#00C6A7" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="9" y="20" width="3" height="6" rx="1" fill="#00C6A7"/>
+          <rect x="14.5" y="17" width="3" height="9" rx="1" fill="#00C6A7"/>
+          <rect x="20" y="14" width="3" height="12" rx="1" fill="#00C6A7"/>
+        </svg>
+        <span><span style="color:#fff">MHS</span><span style="color:#00C6A7">-ScaleOps</span></span>
+      </a>
+      <div class="footer-tagline">OPERATE · SCALE · DOMINATE</div>
+      <div class="footer-right">Muhammad Hassan Shafiq · MHS Productions · 2025</div>
+    </div>
+    <div class="footer-bottom">Commission-Based · Zero Risk · Naixol-Proven</div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav scrolled state
+  const nav=document.getElementById('nav');
+  const heroEnd=()=>document.getElementById('hero').offsetHeight-100;
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>heroEnd()) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Mobile menu
+  const burger=document.getElementById('hamburger');
+  const links=document.getElementById('navLinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>

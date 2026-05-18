@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHS-ScaleOps | Landing Page Intro Video Script</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06080D;
+    --surface: #0B0E16;
+    --card: #111520;
+    --border: #1A2030;
+    --accent: #00E5A0;
+    --accent2: #4A9EFF;
+    --accent3: #FF6B4A;
+    --text: #E8EAF0;
+    --muted: #5A6272;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER BAND */
+  .top-band {
+    background: linear-gradient(135deg, rgba(0,229,160,0.08) 0%, rgba(74,158,255,0.05) 100%);
+    border-bottom: 1px solid rgba(0,229,160,0.15);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+  }
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .brand span { color: var(--text); }
+  .doc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* HERO ZONE */
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 40px 48px;
+    text-align: center;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,160,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4.5vw, 50px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* SPEC ROW */
+  .spec-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .spec-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .sp-green { background: rgba(0,229,160,0.1); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); }
+  .sp-blue { background: rgba(74,158,255,0.1); color: var(--accent2); border: 1px solid rgba(74,158,255,0.2); }
+  .sp-orange { background: rgba(255,107,74,0.1); color: var(--accent3); border: 1px solid rgba(255,107,74,0.2); }
+
+  /* MAIN CARD */
+  .main-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 60px;
+  }
+  .purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .purpose-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .purpose-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .purpose-val { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .purpose-val strong { color: var(--accent); }
+
+  /* SECTION HEADER */
+  .sec-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-head .dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; display: inline-block; }
+
+  /* TIMELINE / SCENE BLOCKS */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 42px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent) 0%, rgba(0,229,160,0.1) 80%, transparent 100%);
+  }
+  .tl-block {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-block::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 16px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,229,160,0.15);
+  }
+  .tl-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .tl-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .tl-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    line-height: 2;
+    color: var(--text);
+  }
+  .tl-content .spoken {
+    font-style: normal;
+  }
+  .tl-content .os {
+    display: inline-block;
+    background: rgba(0,229,160,0.08);
+    color: var(--accent);
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 8px;
+    border-radius: 4px;
+    margin: 2px 4px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .tl-content .broll {
+    display: inline-block;
+    background: rgba(74,158,255,0.08);
+    color: var(--accent2);
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 8px;
+    border-radius: 4px;
+    margin: 2px 4px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .tl-content .hook {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .tl-content .cta {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .director-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(74,158,255,0.05);
+    border: 1px dashed rgba(74,158,255,0.25);
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: #7BBBFF;
+    line-height: 1.6;
+  }
+  .director-box strong {
+    color: var(--accent2);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* CLEAN SCRIPT */
+  .clean-script {
+    background: var(--card);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .clean-script::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 20px;
+    font-size: 120px;
+    color: rgba(0,229,160,0.05);
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .clean-script-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .clean-script-text {
+    font-size: 15px;
+    line-height: 2.1;
+    color: #D4EDDE;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .clean-script-text p { margin-bottom: 16px; }
+  .clean-script-text p:last-child { margin-bottom: 0; }
+
+  /* WORD COUNT */
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-chip-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-chip-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* PRODUCTION NOTES */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .prod-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .prod-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .prod-val { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .prod-val strong { color: var(--accent); }
+
+  /* ONSCREEN GUIDE */
+  .os-guide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+  }
+  .os-guide-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .os-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .os-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .os-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 70px;
+    padding-top: 2px;
+  }
+  .os-txt { color: var(--text); }
+  .os-txt .os-val {
+    display: inline-block;
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    color: var(--accent);
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  /* USAGE GUIDE */
+  .usage-box {
+    background: rgba(74,158,255,0.04);
+    border: 1px solid rgba(74,158,255,0.15);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 36px;
+  }
+  .usage-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .usage-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: #9BBFDB;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+  .usage-item::before { content: '→'; color: var(--accent2); flex-shrink: 0; font-weight: 700; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 900px;
+    margin: 20px auto 0;
+  }
+  footer p { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  footer .ft-brand { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); font-size: 14px; }
+
+  @media (max-width: 680px) {
+    .hero, .main-wrap { padding-left: 20px; padding-right: 20px; }
+    .top-band { padding: 12px 20px; }
+    .usage-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAND -->
+<header class="top-band">
+  <div class="brand">MHS<span>-ScaleOps</span></div>
+  <div class="doc-label">Landing Page Intro Video Script</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Official Video Script</div>
+  <h1>Landing Page +<br><span class="hl">Lead Magnet Intro Video</span></h1>
+  <p class="hero-sub">The single most important 90 seconds in the MHS-ScaleOps business. Designed to convert cold visitors into booked audit calls — without hype, pressure, or a hard sell.</p>
+  <div class="spec-row">
+    <span class="spec-pill sp-green">⏱ 90–120 Seconds</span>
+    <span class="spec-pill sp-blue">🎯 Conversion-Led</span>
+    <span class="spec-pill sp-orange">📍 Above-the-Fold</span>
+    <span class="spec-pill sp-green">🎬 Talking Head + B-Roll</span>
+    <span class="spec-pill sp-blue">📲 Autoplay / Muted Ready</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- PURPOSE -->
+  <div class="sec-head"><span class="dot"></span> Video Brief</div>
+  <div class="purpose-grid">
+    <div class="purpose-item">
+      <div class="purpose-label">Primary Goal</div>
+      <div class="purpose-val"><strong>Get the visitor to click "Book Free Audit"</strong> within 2 minutes of landing on the page</div>
+    </div>
+    <div class="purpose-item">
+      <div class="purpose-label">Placement</div>
+      <div class="purpose-val">Hero section of MHS-ScaleOps website · Lead magnet landing page header · Above the fold</div>
+    </div>
+    <div class="purpose-item">
+      <div class="purpose-label">Viewer State</div>
+      <div class="purpose-val">Cold to warm traffic — came from YouTube, Instagram, or paid ad. Has seen the brand 1–2 times max.</div>
+    </div>
+    <div class="purpose-item">
+      <div class="purpose-label">Tone</div>
+      <div class="purpose-val"><strong>Calm. Confident. Direct.</strong> No hype. No fake excitement. Like a surgeon explaining what they're about to do.</div>
+    </div>
+    <div class="purpose-item">
+      <div class="purpose-label">Visual Style</div>
+      <div class="purpose-val">Hassan on camera. Clean dark or branded wall background. Captions always on. Revenue dashboards as B-roll.</div>
+    </div>
+    <div class="purpose-item">
+      <div class="purpose-label">Critical Rule</div>
+      <div class="purpose-val">Must deliver the first compelling line <strong>within 3 seconds</strong>. No intro, no music build-up, no logo animation — straight into value.</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-chip"><span class="stat-chip-num">90–120</span><span class="stat-chip-label">Target Duration (sec)</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">~240</span><span class="stat-chip-label">Words (Clean Script)</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">7</span><span class="stat-chip-label">On-Screen Text Overlays</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">5</span><span class="stat-chip-label">Key Narrative Beats</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">1</span><span class="stat-chip-label">CTA (no confusion)</span></div>
+  </div>
+
+  <!-- TIMELINE BREAKDOWN -->
+  <div class="sec-head"><span class="dot"></span> Scene-by-Scene Breakdown</div>
+  <div class="timeline">
+
+    <!-- SCENE 1 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">0:00 – 0:10</span>
+        <span class="tl-label">The One Truth — Open with the Problem Statement</span>
+      </div>
+      <div class="tl-content">
+        <span class="spoken"><span class="hook">If you are an expert — and you do not have an online training business — you are working too hard for too little.</span></span><br><br>
+        I am going to change that.<br><br>
+        My name is Hassan. This is MHS-ScaleOps. And I want to take 90 seconds of your time.
+        <span class="os">[TEXT: "MHS-SCALEOPS — HASSAN SHAFIQ"]</span>
+        <div class="director-box">
+          <strong>Director Note — Scene 1</strong>
+          Start mid-sentence. No title card, no music swell, no "hey guys welcome back." Hassan is already speaking on frame one — this resets the viewer's expectation and forces attention. Frame: close-up, head and shoulders. Eye contact is non-negotiable. Expression: serious, certain — not aggressive, not warm. Think: a trusted advisor delivering a verdict. The line "working too hard for too little" should land like a precise cut.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">0:10 – 0:28</span>
+        <span class="tl-label">Name the Pain — You Know Which One You Are</span>
+      </div>
+      <div class="tl-content">
+        You are probably here because one of two things is true.<br><br>
+        <span class="hook">You have tried to build an online course before — and it did not work the way you hoped.</span>
+        <span class="os">[TEXT: "TRIED AND IT DIDN'T WORK?"]</span><br><br>
+        Or — you know you should be doing this, you have the knowledge, you have the results for clients, but you have never had the time, the team, or the clear path to actually build it.
+        <span class="os">[TEXT: "NEVER STARTED?"]</span><br><br>
+        Either way — <span class="cta">you are in the right place.</span>
+        <div class="director-box">
+          <strong>Director Note — Scene 2</strong>
+          Two quick B-roll inserts between the two "types": first — a glimpse of an unfinished course dashboard (the failure state); second — a packed calendar or coaching call in session (the potential state). Return to Hassan after the second insert. The phrase "you are in the right place" should feel like permission — the visitor exhales, they feel seen. Do not rush this section. The slight pause before "either way" is intentional.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">0:28 – 0:58</span>
+        <span class="tl-label">The Model in 30 Seconds — What We Do and Why It's Different</span>
+      </div>
+      <div class="tl-content">
+        Here is what we do at MHS-ScaleOps.<br><br>
+        <span class="hook">We build your entire online training business — the course, the sales funnel, the content engine, the marketing — from scratch.</span>
+        <span class="os">[TEXT: "COURSE + FUNNEL + CONTENT + MARKETING"]</span><br><br>
+        And we do it at zero upfront cost. No retainer. No agency fee. Nothing.
+        <span class="os">[TEXT: "ZERO UPFRONT — PAY ON RESULTS ONLY"]</span><br><br>
+        We take a percentage of revenue — only when you make money.
+        <span class="broll">[B-ROLL: Revenue chart climbing, course dashboard, email sequence builder]</span><br><br>
+        <span class="hook">That means our incentive is the same as yours. We do not get paid until you do. That is not charity. That is alignment.</span>
+        <span class="os">[TEXT: "WE ONLY WIN WHEN YOU WIN"]</span><br><br>
+        And it is the only way we work.
+        <div class="director-box">
+          <strong>Director Note — Scene 3</strong>
+          This is the model pitch. It must be delivered like a statement of fact — not a sales pitch. Pace slows slightly when saying "That is not charity. That is alignment." — give each phrase its own breath. The on-screen text overlays do the work for silent viewers; Hassan's delivery does the work for audio viewers. B-roll during 0:46–0:58: quick montage — no more than 3 clips, each 3–4 seconds. Prioritise clean dashboard screenshots over stock footage.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">0:58 – 1:14</span>
+        <span class="tl-label">Proof — Real Result, No Hype</span>
+      </div>
+      <div class="tl-content">
+        We have taken experts with no online presence, no email list, and no course — and built them a complete system that generated their first revenue within thirty days.
+        <span class="os">[TEXT: "FIRST REVENUE — 30 DAYS"]</span><br><br>
+        Not a viral moment. Not luck.
+        <span class="broll">[B-ROLL: Clean result card — "$2,982 — Day 30 — Real Client"]</span><br><br>
+        <span class="hook">A system. One that keeps running after we build it.</span>
+        <div class="director-box">
+          <strong>Director Note — Scene 4</strong>
+          The result graphic must be clean, minimal, and credible. Dark background, teal numbers, simple font. No money stack imagery. No dollar signs with exclamation points. Think: a Bloomberg terminal, not a motivational poster. The restraint is the proof. Delivery: Hassan does not get excited here. He states the result the same way he states the time. This calm certainty is more persuasive than enthusiasm.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 5 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">1:14 – 1:25</span>
+        <span class="tl-label">Qualification — Who This Is (and Isn't) For</span>
+      </div>
+      <div class="tl-content">
+        This is for experts who have a proven system that works. A method. A track record. Results you have already delivered for real people.
+        <span class="os">[TEXT: "PROVEN EXPERTISE REQUIRED"]</span><br><br>
+        If that is you — <span class="hook">even if you have never been online before — we can build something real together.</span>
+        <div class="director-box">
+          <strong>Director Note — Scene 5</strong>
+          Hassan leans slightly forward here. The energy shifts from "informational" to "personal." This is a direct one-to-one address. The line "even if you have never been online before" is the most important objection-crusher in the entire video — deliver it with deliberate emphasis. The visitor who is hesitating because they feel "not ready" needs to hear this land clearly.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 6 -->
+    <div class="tl-block">
+      <div class="tl-header">
+        <span class="tl-time">1:25 – 1:42</span>
+        <span class="tl-label">The Ask — One Clear CTA, No Options</span>
+      </div>
+      <div class="tl-content">
+        <span class="cta">Click the button below this video. Book a free audit call.</span>
+        <span class="os">[ON-SCREEN: "↓ BOOK FREE AUDIT — BUTTON BELOW ↓" gentle pulse animation]</span><br><br>
+        Tell me about your expertise — what you do, who you serve, what results you deliver.<br><br>
+        I will come back to you with an honest assessment of what your online training business could look like — and whether MHS-ScaleOps is the right fit to build it.<br><br>
+        <span class="hook">No pitch. No obligation. Just clarity.</span>
+        <span class="os">[TEXT: "FREE · NO OBLIGATION · JUST CLARITY"]</span><br><br>
+        MHS-ScaleOps.<br><br>
+        <span class="hook">We build it. You own it. We both profit.</span>
+        <span class="os">[HOLD: MHS-ScaleOps logo + URL]</span>
+        <div class="director-box">
+          <strong>Director Note — Scene 6 (Final)</strong>
+          The CTA is one action only — "click the button below." No alternative links, no social handles, no "or you can also…" One button. One ask. The last line — "We build it. You own it. We both profit." — is the brand promise and should be delivered with deliberate pauses between each phrase. Treat each clause as its own sentence. End with Hassan holding eye contact directly into lens for two full seconds before fade to logo card. This two-second hold is non-negotiable — it creates trust at the subconscious level.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- END TIMELINE -->
+
+  <!-- ON-SCREEN TEXT GUIDE -->
+  <div class="sec-head"><span class="dot"></span> On-Screen Text Overlay Guide</div>
+  <div class="os-guide">
+    <div class="os-guide-label">Full Overlay Schedule — for Editor</div>
+    <div class="os-row">
+      <div class="os-time">0:00–0:08</div>
+      <div class="os-txt"><span class="os-val">MHS-SCALEOPS · HASSAN SHAFIQ</span> — name card, bottom-third, appears at 0:05</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">0:12–0:18</div>
+      <div class="os-txt"><span class="os-val">TRIED BEFORE AND IT DIDN'T WORK?</span> — center, large, 1 sec fade in/out</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">0:18–0:26</div>
+      <div class="os-txt"><span class="os-val">NEVER STARTED?</span> — center, large, replaces previous</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">0:32–0:40</div>
+      <div class="os-txt"><span class="os-val">COURSE + FUNNEL + CONTENT + MARKETING</span> — kinetic list reveal, each word pops in</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">0:40–0:50</div>
+      <div class="os-txt"><span class="os-val">ZERO UPFRONT · PAY ON RESULTS ONLY</span> — bold, centered, teal colour</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">0:52–1:00</div>
+      <div class="os-txt"><span class="os-val">WE ONLY WIN WHEN YOU WIN</span> — final phrase overlay, stays until scene cut</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">1:02–1:12</div>
+      <div class="os-txt"><span class="os-val">FIRST REVENUE — 30 DAYS · REAL CLIENT</span> — result card, bottom-right corner, minimal styling</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">1:18–1:24</div>
+      <div class="os-txt"><span class="os-val">PROVEN EXPERTISE REQUIRED</span> — qualifier overlay, slightly smaller, muted tone</div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">1:28–1:42</div>
+      <div class="os-txt"><span class="os-val">FREE · NO OBLIGATION · JUST CLARITY</span> + pulsing <span class="os-val">↓ BOOK FREE AUDIT BELOW ↓</span></div>
+    </div>
+    <div class="os-row">
+      <div class="os-time">1:38–END</div>
+      <div class="os-txt">MHS-ScaleOps logo card · <span class="os-val">mhs-scaleops.com</span> · hold 3 seconds</div>
+    </div>
+  </div>
+
+  <!-- CLEAN READ-READY SCRIPT -->
+  <div class="sec-head"><span class="dot"></span> Clean Script — Read-Ready Version</div>
+  <div class="clean-script">
+    <div class="clean-script-label">Full Script — Word for Word</div>
+    <div class="clean-script-text">
+      <p>"If you are an expert — and you do not have an online training business — you are working too hard for too little. I am going to change that. My name is Hassan. This is MHS-ScaleOps. And I want to take 90 seconds of your time.</p>
+      <p>You are probably here because one of two things is true: You have tried to build an online course before and it did not work the way you hoped. Or — you know you should be doing this, you have the knowledge, you have the results for clients — but you have never had the time, the team, or the clear path to actually build it. Either way — you are in the right place.</p>
+      <p>Here is what we do. We build your entire online training business — the course, the sales funnel, the content engine, the marketing — from scratch. And we do it at zero upfront cost. No retainer. No agency fee. Nothing. We take a percentage of revenue — only when you make money. That means our incentive is the same as yours. We do not get paid until you do. That is not charity. That is alignment. And it is the only way we work.</p>
+      <p>We have taken experts with no online presence, no email list, and no course — and built them a complete system that generated their first revenue within thirty days. Not a viral moment. Not luck. A system. One that keeps running after we build it.</p>
+      <p>This is for experts who have a proven system that works. A method. A track record. Results you have already delivered for real people. If that is you — even if you have never been online before — we can build something real together.</p>
+      <p>Click the button below this video. Book a free audit call. Tell me about your expertise — what you do, who you serve, what results you deliver. I will come back to you with an honest assessment of what your online training business could look like — and whether MHS-ScaleOps is the right fit to build it. No pitch. No obligation. Just clarity.</p>
+      <p>MHS-ScaleOps. We build it. You own it. We both profit."</p>
+    </div>
+  </div>
+
+  <!-- PRODUCTION NOTES -->
+  <div class="sec-head"><span class="dot"></span> Production & Setup Notes</div>
+  <div class="prod-grid">
+    <div class="prod-item">
+      <div class="prod-label">Camera Setup</div>
+      <div class="prod-val">Hassan slightly off-centre (60/40 frame). Lens at eye level. Clean dark background — near-black wall or branded backdrop with subtle logo. <strong>No ring light flare.</strong></div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Lighting</div>
+      <div class="prod-val">Single key light from front-left. Optional hair light from behind for separation. Rembrandt-style triangle on the cheek. No flat studio look.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Wardrobe</div>
+      <div class="prod-val">Smart-casual. Dark structured jacket or collar shirt. No busy patterns. Nothing that distracts from the face. Conveys <strong>authority without distance.</strong></div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Audio</div>
+      <div class="prod-val">Lapel or shotgun mic. Zero background noise. No music bed under voice. If background track, fade to -20dB only. Clarity of voice is the priority.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Captions</div>
+      <div class="prod-val"><strong>Always on, always styled.</strong> Teal text. Clean sans-serif. Centred. Autoplay muted — captions carry the entire message for 85% of web viewers who watch silent.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Length</div>
+      <div class="prod-val">Record clean at exactly <strong>90–120 seconds.</strong> Do not exceed 2:00. Landing page attention is ruthlessly short. Every extra second costs you a conversion.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Energy</div>
+      <div class="prod-val">Calm confidence. <strong>Not excited. Not salesy.</strong> The energy of a surgeon explaining what they are about to do — measured, certain, and completely in control.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Poster Frame</div>
+      <div class="prod-val">Hassan mid-sentence, direct eye contact, mouth slightly open. Overlay text on frame: <strong>"WE BUILD IT AT ZERO UPFRONT COST"</strong> — teal on dark. This frame must make the visitor click play.</div>
+    </div>
+    <div class="prod-item">
+      <div class="prod-label">Autoplay Setting</div>
+      <div class="prod-val">Set to autoplay muted on page load. Captions auto-on. Play button visible and clickable for audio. <strong>The first 3 seconds of captions must be visible before any scroll.</strong></div>
+    </div>
+  </div>
+
+  <!-- USAGE GUIDE -->
+  <div class="sec-head"><span class="dot"></span> Where to Use This Video</div>
+  <div class="usage-box">
+    <div class="usage-label">Deployment Locations</div>
+    <div class="usage-grid">
+      <div class="usage-item">MHS-ScaleOps website hero section — above the fold, autoplay muted</div>
+      <div class="usage-item">Free Audit lead magnet landing page — primary video, above CTA button</div>
+      <div class="usage-item">Instagram / Facebook ad creative — with "Book Free Audit" CTA button</div>
+      <div class="usage-item">YouTube ad pre-roll — first 5 seconds must hook before skip button</div>
+      <div class="usage-item">LinkedIn organic post — pinned to profile as intro video</div>
+      <div class="usage-item">Cold email follow-up — embedded Loom-style video link in outreach</div>
+      <div class="usage-item">WhatsApp / DM follow-up — send to warm leads who haven't booked yet</div>
+      <div class="usage-item">Discovery call prep — send before audit calls to pre-qualify intent</div>
+    </div>
+  </div>
+
+</div><!-- END MAIN WRAP -->
+
+<footer>
+  <div>
+    <div class="ft-brand">MHS-ScaleOps</div>
+    <p>Landing Page Intro Video Script — Produced for Muhammad Hassan Shafiq</p>
+  </div>
+  <p>90–120 sec · Conversion-Led · Zero-Upfront Model</p>
+</footer>
+
+</body>
+</html>
